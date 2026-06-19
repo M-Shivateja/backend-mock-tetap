@@ -1,0 +1,28 @@
+const Question =
+  require("../models/Question");
+
+const getQuestions =
+  async (req, res) => {
+
+    try {
+
+      const questions =
+        await Question.find()
+          .sort({ questionNo: 1 });
+
+      res.json(questions);
+
+    } catch (error) {
+
+      res.status(500).json({
+        message:
+          error.message,
+      });
+
+    }
+
+  };
+
+module.exports = {
+  getQuestions,
+};
